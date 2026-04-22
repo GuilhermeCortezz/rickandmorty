@@ -17,6 +17,22 @@ Monorepo com:
 
 ## Como subir com Docker
 
+### Pré-requisitos (Windows)
+
+Instale apenas:
+
+- Docker Desktop (com Compose v2 habilitado)
+- Git for Windows
+
+Não é necessário instalar Node.js, PostgreSQL ou pgAdmin localmente para rodar o projeto.
+
+Validar no PowerShell:
+
+```powershell
+docker --version
+docker compose version
+```
+
 ### Pré-requisitos (Ubuntu)
 
 Seu ambiente precisa ter o plugin Compose v2 habilitado e acesso ao socket do Docker.
@@ -65,6 +81,21 @@ Se sua máquina já usa a porta `5432`, mantenha `POSTGRES_HOST_PORT=5433` (padr
 
 ```bash
 export POSTGRES_HOST_PORT=5434
+docker compose up --build
+```
+
+No PowerShell (Windows), para trocar a porta:
+
+```powershell
+$env:POSTGRES_HOST_PORT="5434"
+docker compose up --build
+```
+
+### Execução no Windows
+
+```powershell
+git clone https://github.com/GuilhermeCortezz/rickandmorty.git
+cd rickandmorty
 docker compose up --build
 ```
 
